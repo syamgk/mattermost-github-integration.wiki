@@ -15,7 +15,7 @@ CHANNEL_NAME : channel which should be notified
 ```
 $ docker run -e HOOK_URL=<url> \ 
             -e CHANNEL_NAME=<channel> \
-            registry.centos.org/sgk/mattermost-github-integration
+            registry.centos.org/mattermost/mattermost-github-integration
 ```
 
 ## on openshift:           
