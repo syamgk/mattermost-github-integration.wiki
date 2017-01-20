@@ -26,6 +26,6 @@ $ docker run -e REPO_NAMES="team/reponame0, team/reponame1"
 Openshift Deployment config:  https://github.com/syamgk/mattermost-github-integration/blob/deploy-config/mm-github.json
 ```
 $ wget https://raw.githubusercontent.com/syamgk/mattermost-github-integration/deploy-config/mm-github.json
-$ oc new-app -p REPO_NAMES="team/reponame0, team/reponame1",MMURLS="url0, url1",CHANNEL="channel0, channel1" -f mm-github.json
+$ oc new-app -p REPOS="team/reponame0, team/reponame1",MMURLS="url0, url1",CHANNEL="channel0, channel1" -f mm-github.json
 $ oc expose service github-mm-integration
 ```
