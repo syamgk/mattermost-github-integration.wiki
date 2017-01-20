@@ -7,14 +7,17 @@
 3. then create Webhooks from the github side points to [mattermost-github host].
 
 ##Environment variables
-HOOK_URL : url to mattermost webhook
+REPO_NAMES : comma seperated repo names 
 
-CHANNEL_NAME : channel which should be notified
+HOOK_URLS : comma seperated urls to mattermost webhook
+
+CHANNEL_NAMES : comma seperated channel names which should be notified
 
 ## on docker:
 ```
-$ docker run -e HOOK_URL=<url> \ 
-            -e CHANNEL_NAME=<channel> \
+$ docker run -e REPO_NAMES="team/reponame0, team/reponame1"
+            -e HOOK_URL="url0, url1" \ 
+            -e CHANNEL_NAME="channel0, channel1" \
             registry.centos.org/mattermost/mattermost-github-integration
 ```
 
@@ -23,6 +26,6 @@ $ docker run -e HOOK_URL=<url> \
 Openshift Deployment config:  https://github.com/syamgk/mattermost-github-integration/blob/deploy-config/mm-github.json
 ```
 $ wget https://raw.githubusercontent.com/syamgk/mattermost-github-integration/deploy-config/mm-github.json
-$ oc new-app -p MMURL=<url>,CHANNEL=<channel> -f mm-github.json
+$ oc new-app -p REPO_NAMES="team/reponame0, team/reponame1",MMURLS="url0, url1",CHANNEL="channel0, channel1" -f mm-github.json
 $ oc expose service github-mm-integration
 ```
